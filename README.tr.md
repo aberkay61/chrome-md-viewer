@@ -28,7 +28,7 @@ Chrome ya da Edge'in 122 veya daha yeni bir sürümü gerekir.
 
 ### 1. İndir
 
-1. [Son sürüm](../../releases/latest) sayfasından `markdown-viewer-….zip` dosyasını indir.
+1. [Son sürüm](../../releases/latest) sayfasından `chrome-md-viewer-….zip` dosyasını indir.
 2. Zip'e sağ tıkla, **Tümünü ayıkla** de ve silmeyeceğin bir yere çıkar. Örneğin `Belgeler` klasörü.
 
 Tarayıcı eklentiyi bu klasörden çalıştırır. Klasörü sonradan silme ya da taşıma.

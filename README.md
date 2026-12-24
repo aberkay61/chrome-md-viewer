@@ -28,7 +28,7 @@ You need Chrome or Edge, version 122 or newer.
 
 ### 1. Download
 
-1. Download `markdown-viewer-….zip` from the [latest release](../../releases/latest).
+1. Download `chrome-md-viewer-….zip` from the [latest release](../../releases/latest).
 2. Right-click the zip, choose **Extract All**, and put it somewhere you will keep it, such as your `Documents` folder.
 
 The browser runs the extension from this folder, so don't delete or move it later.

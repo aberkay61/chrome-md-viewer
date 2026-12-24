@@ -1,10 +1,10 @@
-// Dağıtım zip'ini üretir: package/markdown-viewer-<sürüm>.zip   (dist/ önceden derlenmiş olmalı, Windows)
+// Dağıtım zip'ini üretir: package/chrome-md-viewer-<sürüm>.zip   (dist/ önceden derlenmiş olmalı, Windows)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const { version } = JSON.parse(fs.readFileSync('dist/manifest.json', 'utf8'));
-const name = 'markdown-viewer';
+const name = 'chrome-md-viewer';
 const root = path.join('package', name);
 fs.rmSync('package', { recursive: true, force: true });
 for (const folder of ['dist', 'helper']) fs.cpSync(folder, path.join(root, folder), { recursive: true });
