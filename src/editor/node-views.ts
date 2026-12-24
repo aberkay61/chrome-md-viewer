@@ -1,7 +1,7 @@
 import type { Node } from 'prosemirror-model';
 import type { EditorView, NodeView, ViewMutationRecord } from 'prosemirror-view';
 import { el } from '../content/dom.ts';
-import { strings } from '../content/strings.ts';
+import { strings } from '../shared/strings.ts';
 
 /** Liste maddesi; görevse tıklanabilir kutusuyla. */
 export class ItemView implements NodeView {

@@ -14,7 +14,7 @@ import { pickExisting, pickNew } from './picker.ts';
 import { createReading, type Reading } from './reading.ts';
 import { enrich } from './rich.ts';
 import { type Content, createSaver } from './save.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 import { themeButton } from './theme.ts';
 import { createToc } from './toc.ts';
 import { watchFile } from './watch.ts';

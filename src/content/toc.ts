@@ -1,6 +1,6 @@
 import type { TocEntry } from '../markdown/render.ts';
 import { el } from './dom.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 
 /** Soldaki içindekiler. `targets`, başlıkların sayfadaki öğelerini aynı sırayla verir. */
 export function createToc(targets: () => (HTMLElement | null)[]) {

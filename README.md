@@ -1,136 +1,140 @@
-# Markdown Görüntüleyici
+# Markdown Viewer
 
-Bilgisayarındaki `.md` dosyalarını Chrome ve Edge'de düzgün gösteren, düzenleyen ve kaydeden tarayıcı eklentisi. Belgenin üzerine çizim yapabilir, metni boyayabilirsin.
+**English** | [Türkçe](README.tr.md)
 
-![Eklentinin kısa tanıtımı: belge açılıyor, metin vurgulanıyor, üzerine çiziliyor, düzenlenip kaydediliyor](docs/tanitim.gif)
+A browser extension that shows, edits and saves the `.md` files on your computer, in Chrome and Edge. You can also draw on a document and highlight its text.
 
-**[Son sürümü indir](../../releases/latest)** · [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Sorun giderme](#sorun-giderme)
+![Short demo: a document opens, text is highlighted, shapes are drawn, and the document is edited and saved](docs/en/demo.gif)
 
-## Neler yapar?
+**[Download the latest version](../../releases/latest)** · [Install](#install) · [Use](#use) · [Troubleshooting](#troubleshooting)
 
-- **Okur:** başlıklar, tablolar, görev listeleri, renkli kod blokları, dipnotlar, Mermaid diyagramları ve matematik formülleri. Yanda içindekiler listesi durur, açık ve koyu tema vardır.
-- **Düzenler:** metni doğrudan sayfada değiştirirsin, Markdown işaretlerini bilmen gerekmez.
-- **Çizer:** metni boya, serbest çizgi, ok, dikdörtgen ve elips çiz. Renk, kalınlık ve opaklık ayarlanır.
-- **Kaydeder:** aynı dosyanın üzerine ya da yeni bir dosyaya.
-- **Takip eder:** dosyayı başka bir program değiştirirse sayfa kendini yeniler.
+## What it does
 
-| Çizim | Düzenleme | Koyu tema |
+- **Read:** headings, tables, task lists, colored code blocks, footnotes, Mermaid diagrams and math formulas. A table of contents sits on the side, and there is a light and a dark theme.
+- **Edit:** change the text right on the page. You don't need to know Markdown.
+- **Draw:** highlight text and draw freehand lines, arrows, rectangles and ellipses. You can set the color, thickness and opacity.
+- **Save:** to the same file or to a new one.
+- **Stay up to date:** when another program changes the file, the page refreshes itself.
+
+The interface is in Turkish if your browser is in Turkish, and in English otherwise.
+
+| Drawing | Editing | Dark theme |
 |:-:|:-:|:-:|
-| ![Vurgulanmış metin, ok ve elips](docs/cizim.png) | ![Biçimlendirme çubuğu ve düzenlenen liste](docs/duzenleme.png) | ![Koyu temada diyagram, formül ve kod](docs/koyu.png) |
+| ![Highlighted text, an arrow and an ellipse](docs/en/drawing.png) | ![The formatting toolbar and a list being edited](docs/en/editing.png) | ![A diagram, a formula and code in the dark theme](docs/en/dark.png) |
 
-## Kurulum
+## Install
 
-Chrome ya da Edge'in 122 veya daha yeni bir sürümü gerekir.
+You need Chrome or Edge, version 122 or newer.
 
-### 1. İndir
+### 1. Download
 
-1. [Son sürüm](../../releases/latest) sayfasından `markdown-goruntuleyici-….zip` dosyasını indir.
-2. Zip'e sağ tıkla, **Tümünü ayıkla** de ve silmeyeceğin bir yere çıkar. Örneğin `Belgeler` klasörü.
+1. Download `markdown-viewer-….zip` from the [latest release](../../releases/latest).
+2. Right-click the zip, choose **Extract All**, and put it somewhere you will keep it, such as your `Documents` folder.
 
-Tarayıcı eklentiyi bu klasörden çalıştırır. Klasörü sonradan silme ya da taşıma.
+The browser runs the extension from this folder, so don't delete or move it later.
 
-### 2. Tarayıcıya yükle
+### 2. Add it to your browser
 
-![Uzantılar sayfası: sağ üstte Geliştirici modu, solda Paketlenmemiş öğe yükle düğmesi](docs/kurulum.png)
+![The extensions page, with Developer mode at the top right and the Load unpacked button on the left](docs/en/install.png)
 
-1. Adres çubuğuna `chrome://extensions` yaz. Edge'de `edge://extensions`.
-2. **Geliştirici modu**'nu aç.
-3. **Paketlenmemiş öğe yükle**'ye tıkla ve çıkardığın klasörün içindeki **`dist`** klasörünü seç.
-4. Eklentinin **Ayrıntılar** sayfasına gir ve **Dosya URL'lerine erişime izin ver** seçeneğinin açık olduğunu kontrol et.
+1. Type `chrome://extensions` in the address bar. In Edge, type `edge://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and choose the **`dist`** folder inside the folder you extracted.
+4. Open the extension's **Details** page and check that **Allow access to file URLs** is on.
 
-### 3. Dene
+### 3. Try it
 
-Çıkardığın klasördeki `ornek.md` dosyasını tarayıcı penceresine sürükle. Yukarıdaki tanıtımda gördüğün belge açılır.
+Drag `example.md` from the extracted folder into a browser window. The document from the demo above opens.
 
-### 4. Çift tıklayınca açılsın (isteğe bağlı)
+### 4. Open files with a double-click (optional)
 
-1. Bir `.md` dosyasına sağ tıkla, **Birlikte aç > Başka bir uygulama seç** de.
-2. Chrome ya da Edge'i seç ve **Her zaman**'a bas.
+1. Right-click an `.md` file and choose **Open with > Choose another app**.
+2. Pick Chrome or Edge, then click **Always**.
 
-### 5. Kaydederken dosya seçtirmesin (isteğe bağlı, Windows)
+### 5. Save without choosing the file (optional, Windows)
 
-Tarayıcılar eklentilerin İndirilenler klasörü dışına kendiliğinden yazmasına izin vermez. Bu yüzden başka klasördeki bir dosyayı ilk kez kaydederken senden dosyayı seçmeni ister. Küçük bir yardımcı bunu kaldırır:
+Browsers don't let extensions write outside the Downloads folder on their own. So the first time you save a file in another folder, you are asked to choose that file. A small helper removes this step:
 
-1. `yardimci` klasöründeki **`kur.cmd`** dosyasına çift tıkla. Yönetici izni istemez.
-2. Uzantılar sayfasında eklentinin yenile düğmesine bas ve açık `.md` sekmelerini yenile.
+1. Double-click **`install.cmd`** in the `helper` folder. It doesn't need administrator rights.
+2. Click the extension's reload button on the extensions page, then reload any open `.md` tabs.
 
-Windows, internetten indirilen dosya için bir uyarı gösterebilir. İstersen önce `kur.cmd`, `kur.ps1` ve `yaz.ps1` dosyalarını Not Defteri ile açıp ne yaptıklarına bak; hepsi kısa ve okunabilir betiklerdir.
+Windows may show a warning because the file came from the internet. If you like, open `install.cmd`, `install.ps1` and `write.ps1` in Notepad first to see what they do. They are short, readable scripts.
 
-Yardımcı yalnızca bu eklentiyle konuşur ve yalnızca var olan `.md` / `.markdown` dosyalarının üzerine yazar. Arka planda çalışmaz, her kayıtta açılıp kapanır. `%LOCALAPPDATA%\MarkdownGoruntuleyici` klasörüne, yalnızca senin Windows kullanıcın için kurulur.
+The helper only talks to this extension and only overwrites existing `.md` / `.markdown` files. It doesn't run in the background: it starts and closes with each save. It is installed in `%LOCALAPPDATA%\MarkdownViewerHelper`, for your Windows user only.
 
-## Kullanım
+## Use
 
-### Kaydetme
+### Saving
 
-| Düğme | Kısayol | Ne yapar? |
+| Button | Shortcut | What it does |
 |---|---|---|
-| **Üstüne kaydet** | Ctrl+S | Açık olan dosyanın üzerine yazar |
-| **Kaydet** | Ctrl+Shift+S | Yer ve ad sorar, yeni bir dosyaya yazar. Açık olan dosya değişmez |
+| **Save** | Ctrl+S | Writes to the open file |
+| **Save as** | Ctrl+Shift+S | Asks for a place and a name, then writes a new file. The open file doesn't change |
 
-Okurken bu düğmeler yalnızca kaydedilecek bir değişiklik varsa görünür.
+While you are reading, these buttons only appear when there is something to save.
 
-### Çizim ve vurgulama
+### Drawing and highlighting
 
-| Araç | Nasıl kullanılır? |
+| Tool | How to use it |
 |---|---|
-| **Vurgula** | Metnin üzerinden geç ya da önce metni seçip düğmeye bas |
-| **Çiz** | Serbest çizgi, düz çizgi, ok, dikdörtgen ya da elips seç. **Shift** basılıyken açı düzelir, kare ve daire çıkar |
-| **Silgi** | Çizginin ya da boyanın üzerinden geç |
+| **Highlight** | Drag over the text, or select the text first and then click the button |
+| **Draw** | Choose freehand, line, arrow, rectangle or ellipse. Hold **Shift** for straight angles, squares and circles |
+| **Eraser** | Drag over a drawing or a highlight |
 
-- Renklerin en sonundaki çember istediğin rengi seçtirir. Yanındaki düğme kalınlık ve opaklık ayarını açar.
-- Ctrl+Z geri alır, Ctrl+Y yineler, Esc aracı bırakır.
-- Çizimler, kaydedince `.md` dosyasının sonuna görünmez bir not olarak yazılır. Belge başka programlarda normal görünür. O notu silersen yalnızca çizimler gider.
+- The last circle in the color list lets you pick any color. The button next to it opens the thickness and opacity settings.
+- Ctrl+Z undoes, Ctrl+Y redoes, and Esc puts the tool away.
+- When you save, drawings are stored as an invisible note at the end of the `.md` file. The document looks normal in other programs. If you delete that note, only the drawings are lost.
 
-### Okurken
+### While reading
 
-- Görev kutularına (`- [ ]`) doğrudan tıklayabilirsin. İşaret, kaydedince dosyaya yazılır.
-- Diyagramlar ` ```mermaid ` bloğuyla, formüller `$x^2$` ya da `$$…$$` ile yazılır. Düzenlerken kaynak metinleri görünür.
+- You can click task boxes (`- [ ]`) directly. The change is written to the file when you save.
+- Write diagrams in a ` ```mermaid ` block, and formulas as `$x^2$` or `$$…$$`. While you edit, you see their source text.
 
-## Gizlilik
+## Privacy
 
-Eklenti veri toplamaz ve hiçbir yere veri göndermez. Belgelerin bilgisayarında kalır; tema ve kalem gibi tercihlerin tarayıcında saklanır. Açtığın belgede internetten gelen bir resim varsa tarayıcı o resmi kendi adresinden yükler.
+The extension collects no data and sends nothing anywhere. Your documents stay on your computer, and preferences such as the theme and pen are kept in your browser. If a document you open contains an image from the internet, the browser loads that image from its own address.
 
-| İzin | Neden gerekli? |
+| Permission | Why it is needed |
 |---|---|
-| Dosya URL'leri | Açtığın `.md` dosyasını okumak için |
-| İndirmeler | İndirilenler klasöründeki dosyaların üzerine kaydetmek için |
-| Yerel uygulamayla iletişim | İsteğe bağlı yazma yardımcısı için |
-| Depolama | Tema ve kalem tercihlerini hatırlamak için |
+| File URLs | To read the `.md` file you open |
+| Downloads | To save over files in the Downloads folder |
+| Communicate with native applications | For the optional save helper |
+| Storage | To remember your theme and pen preferences |
 
-## Sorun giderme
+## Troubleshooting
 
-| Sorun | Çözüm |
+| Problem | Solution |
 |---|---|
-| `.md` dosyası düz metin görünüyor | Eklentinin **Ayrıntılar** sayfasında **Dosya URL'lerine erişime izin ver** seçeneğini aç, sonra sekmeyi yenile |
-| Kaydederken dosya seçtiriyor | [Yazma yardımcısını](#5-kaydederken-dosya-seçtirmesin-isteğe-bağlı-windows) kur |
-| Yardımcı kurulu ama yine soruyor | Eklentinin klasörü taşındıysa `kur.cmd` dosyasına yeniden çift tıkla, eklentiyi ve sekmeyi yenile |
-| Kaydederken gereksiz bir indirme penceresi çıkıyor | Tarayıcının indirme ayarlarında her indirmede konum sorma seçeneğini kapat |
+| The `.md` file shows as plain text | Turn on **Allow access to file URLs** on the extension's **Details** page, then reload the tab |
+| I have to choose the file when saving | Install the [save helper](#5-save-without-choosing-the-file-optional-windows) |
+| The helper is installed but I am still asked | If you moved the extension's folder, double-click `install.cmd` again, then reload the extension and the tab |
+| An unnecessary download window appears when saving | In the browser's download settings, turn off asking where to save each file |
 
-## Güncelleme ve kaldırma
+## Update and remove
 
-**Güncelleme:** yeni zip'i aynı klasörün üzerine çıkar, uzantılar sayfasında eklentinin yenile düğmesine bas.
+**Update:** extract the new zip over the same folder, then click the extension's reload button on the extensions page.
 
-**Kaldırma:** yardımcıyı kurduysan önce `yardimci` klasöründeki `kaldir.cmd` dosyasına çift tıkla. Sonra uzantılar sayfasında **Kaldır**'a bas ve klasörü sil.
+**Remove:** if you installed the helper, first double-click `uninstall.cmd` in the `helper` folder. Then click **Remove** on the extensions page and delete the folder.
 
-## Geliştirme
+## Development
 
-Node.js 22.12 ya da 24 gerekir.
+You need Node.js 22.12 or 24.
 
 ```
 npm install
 npm run build
 ```
 
-Ardından `dist` klasörünü yukarıdaki gibi yükle.
+Then load the `dist` folder as described above.
 
-| Komut | Ne yapar? |
+| Command | What it does |
 |---|---|
-| `npm run typecheck` | Tür denetimi |
-| `npm test` | Birim testleri |
-| `npm run e2e -- chrome` | Gerçek tarayıcıda testler (Windows). `edge` de yazılabilir |
-| `npm run paket` | Dağıtım zip'ini üretir |
-| `npm run tanitim` | Bu sayfadaki görüntüleri yeniden üretir (ffmpeg gerekir) |
+| `npm run typecheck` | Checks types |
+| `npm test` | Runs the unit tests (Windows) |
+| `npm run e2e -- chrome` | Runs the tests in a real browser (Windows). `edge` works too |
+| `npm run package` | Builds the zip for release (Windows) |
+| `npm run demo` | Records the images on this page again (Windows, needs ffmpeg) |
 
-## Lisans
+## License
 
-[MIT](LICENSE). Kullanılan kütüphanelerin ve yazı tiplerinin lisansları indirilen zip'in içindeki `LISANSLAR.txt` dosyasındadır.
+[MIT](LICENSE). The licenses of the libraries and fonts it uses are in `THIRD-PARTY-LICENSES.txt` inside the zip.

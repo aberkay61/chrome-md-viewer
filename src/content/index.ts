@@ -2,7 +2,7 @@ import { decodeFile, encodeFile } from '../shared/bytes.ts';
 import { mountApp, type OpenedFile, type Prefs } from './app.ts';
 import { el } from './dom.ts';
 import { readOpened, textOnPage } from './opened-file.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 import './styles.css';
 import { applyTheme } from './theme.ts';
 
@@ -16,7 +16,7 @@ async function openFile(): Promise<OpenedFile> {
     // Dosya, sayfa açıldıktan sonra silinmiş ya da taşınmış olabilir; metni yine de elimizde.
     const text = textOnPage();
     if (text === null) throw error;
-    console.warn('Dosyanın aslı okunamadı', error);
+    console.warn('Could not read the original file', error);
     return { url, name, bytes: null, decoded: decodeFile(encodeFile(text, false)) };
   }
 }

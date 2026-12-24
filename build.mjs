@@ -2,7 +2,7 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 
 // Testler ayrı bir klasör ve ayrı bir yardımcı adı kullanır; bilgisayarda kurulu olana dokunmaz.
-const [out = 'dist', helper = 'com.mdgoruntuleyici.yaz'] = process.argv.slice(2);
+const [out = 'dist', helper = 'com.aberkay61.markdown_viewer'] = process.argv.slice(2);
 
 const entries = {
   content: 'src/content/index.ts',
@@ -59,4 +59,4 @@ if (/url\(fonts\//.test(formulaCss)) throw new Error('KaTeX yazı tiplerinden bi
 fs.writeFileSync(`${out}/rich/formula.css`, formulaCss);
 fs.copyFileSync('node_modules/katex/LICENSE', `${out}/rich/katex-LICENSE.txt`);
 fs.copyFileSync('node_modules/mermaid/LICENSE', `${out}/rich/mermaid-LICENSE.txt`);
-console.log(`${out}/ hazır`);
+console.log(`${out}/ ready`);

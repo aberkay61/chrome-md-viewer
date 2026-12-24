@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Markdown Görüntüleyici",
+  "name": "__MSG_name__",
   "version": "0.1.0",
-  "description": "Bilgisayarındaki .md dosyalarını düzgün gösterir, düzenler ve kaydeder.",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "minimum_chrome_version": "122",
   "permissions": [
     "downloads",

@@ -1,5 +1,5 @@
 import { el, icon } from '../content/dom.ts';
-import { strings } from '../content/strings.ts';
+import { strings } from '../shared/strings.ts';
 import type { Annotator, Tool } from './annotator.ts';
 import { type Color, type InkColor, isColor, isCustom, isNumber, isShape, type Shape } from './notes.ts';
 

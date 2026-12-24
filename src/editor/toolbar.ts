@@ -2,7 +2,7 @@ import { redo, undo } from 'prosemirror-history';
 import type { Command } from 'prosemirror-state';
 import { askText } from '../content/dialog.ts';
 import { el, icon } from '../content/dom.ts';
-import { strings } from '../content/strings.ts';
+import { strings } from '../shared/strings.ts';
 import * as commands from './commands.ts';
 import type { Editor } from './editor.ts';
 

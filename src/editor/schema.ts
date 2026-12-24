@@ -12,7 +12,7 @@ const local = (url: string) => safeUrl(url, document.baseURI);
 /** Yapıştırılan HTML blok özelliklerini taklit edebilir; izin verilmeyen değer belgeye girmez. */
 const oneOf = (...allowed: unknown[]) => ({
   validate(value: unknown) {
-    if (!allowed.includes(value)) throw new RangeError('İzin verilmeyen değer');
+    if (!allowed.includes(value)) throw new RangeError('Value not allowed');
   },
 });
 

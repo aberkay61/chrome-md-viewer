@@ -1,14 +1,14 @@
-// Dağıtım zip'ini üretir: paket/markdown-goruntuleyici-<sürüm>.zip   (dist/ önceden derlenmiş olmalı, Windows)
+// Dağıtım zip'ini üretir: package/markdown-viewer-<sürüm>.zip   (dist/ önceden derlenmiş olmalı, Windows)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const { version } = JSON.parse(fs.readFileSync('dist/manifest.json', 'utf8'));
-const name = 'markdown-goruntuleyici';
-const root = path.join('paket', name);
-fs.rmSync('paket', { recursive: true, force: true });
-for (const folder of ['dist', 'yardimci']) fs.cpSync(folder, path.join(root, folder), { recursive: true });
-fs.copyFileSync('docs/ornek.md', path.join(root, 'ornek.md'));
+const name = 'markdown-viewer';
+const root = path.join('package', name);
+fs.rmSync('package', { recursive: true, force: true });
+for (const folder of ['dist', 'helper']) fs.cpSync(folder, path.join(root, folder), { recursive: true });
+for (const sample of ['example.md', 'ornek.md']) fs.copyFileSync(`docs/${sample}`, path.join(root, sample));
 fs.copyFileSync('LICENSE', path.join(root, 'LICENSE.txt'));
 
 // Kütüphaneler tek dosyada birleştiği için lisans metinleri zip'e ayrıca konur.
@@ -22,9 +22,9 @@ const licenses = Object.entries(packages)
     const title = `${dir.split('node_modules/').at(-1)} ${info.version}${info.license ? ` (${info.license})` : ''}`;
     return `${'='.repeat(78)}\n${title}\n${'='.repeat(78)}\n\n${file ? fs.readFileSync(path.join(dir, file), 'utf8').trim() : ''}\n`;
   });
-fs.writeFileSync(path.join(root, 'LISANSLAR.txt'), licenses.join('\n'));
+fs.writeFileSync(path.join(root, 'THIRD-PARTY-LICENSES.txt'), licenses.join('\n'));
 
-const zip = path.join('paket', `${name}-${version}.zip`);
+const zip = path.join('package', `${name}-${version}.zip`);
 // Windows'un kendi tar'ı zip yazabilir; Git ile gelen tar yazamaz.
-execFileSync(path.join(process.env.SystemRoot, 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '-C', 'paket', name]);
-console.log(`${zip}: ${(fs.statSync(zip).size / 1e6).toFixed(1)} MB, ${licenses.length} lisans`);
+execFileSync(path.join(process.env.SystemRoot, 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '-C', 'package', name]);
+console.log(`${zip}: ${(fs.statSync(zip).size / 1e6).toFixed(1)} MB, ${licenses.length} licenses`);

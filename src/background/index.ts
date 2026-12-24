@@ -1,5 +1,6 @@
 import { bytesToBase64, fingerprint } from '../shared/bytes.ts';
 import type { FingerprintResponse, ReadResponse, Request, WriteResponse } from '../shared/messages.ts';
+import { strings } from '../shared/strings.ts';
 import { writeToDownloads } from './downloads.ts';
 import { writeWithHelper } from './helper.ts';
 import { fileUrlToPath } from './paths.ts';
@@ -27,7 +28,7 @@ async function handle(request: Request, senderUrl: string | undefined): Promise<
 function markdownFileUrl(senderUrl: string | undefined): string {
   const url = senderUrl ? new URL(senderUrl) : null;
   if (url?.protocol !== 'file:' || !/\.(md|markdown)$/i.test(url.pathname)) {
-    throw new Error('Bu sayfa bir markdown dosyası değil.');
+    throw new Error(strings.notMarkdown);
   }
   return url.href.replace(/[?#].*$/, '');
 }

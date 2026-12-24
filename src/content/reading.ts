@@ -1,6 +1,6 @@
 import { findAnchor, renderMarkdown, type TocEntry } from '../markdown/render.ts';
 import { el } from './dom.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 
 export interface Reading {
   article: HTMLElement;

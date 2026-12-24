@@ -1,5 +1,5 @@
 import { el } from './dom.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 
 export type RenderFormula = (source: string, display: boolean) => Node;
 export type RenderDiagram = (source: string, dark: boolean) => Promise<{ url: string; width: number; height: number }>;
@@ -41,7 +41,7 @@ async function drawFormulas(boxes: HTMLElement[], library: Library): Promise<voi
       }
     }
   } catch (error) {
-    console.error('Formüller gösterilemedi', error);
+    console.error('Could not show the formulas', error);
   }
 }
 
@@ -62,7 +62,7 @@ async function drawDiagrams(boxes: HTMLElement[], library: Library): Promise<voi
       }
     }
   } catch (error) {
-    console.error('Diyagramlar gösterilemedi', error);
+    console.error('Could not show the diagrams', error);
   }
 }
 

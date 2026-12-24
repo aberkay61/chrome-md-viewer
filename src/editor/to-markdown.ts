@@ -5,6 +5,7 @@ import { gfmTaskListItemToMarkdown } from 'mdast-util-gfm-task-list-item';
 import { mathToMarkdown } from 'mdast-util-math';
 import { defaultHandlers, type Handle, type Options, type State, toMarkdown } from 'mdast-util-to-markdown';
 import type { Mark, Node } from 'prosemirror-model';
+import { strings } from '../shared/strings.ts';
 import { markdownToBaseline } from './from-markdown.ts';
 import type { ReferenceForm } from './schema.ts';
 
@@ -29,7 +30,7 @@ export function readsAs(source: string, nodes: readonly Node[], context: readonl
     return canonical(parsed) === canonical([...nodes, ...context]);
   } catch (error) {
     // Okunamayan metin de kaydedilebilmeli; "aynı değil" denirse kullanıcıya sorulur.
-    console.error('Yazılan metin geri okunamadı', error);
+    console.error('Could not read the written text back', error);
     return false;
   }
 }
@@ -157,7 +158,7 @@ function toBlock(node: Node, mode: Mode): Md.RootContent[] {
     case 'rawBlock':
       return mode.compare ? expandRaw(node, mode) : [{ type: 'html', value: rawSource(node) }];
     default:
-      throw new Error(`Yazılamayan blok: ${node.type.name}`);
+      throw new Error(strings.unwritable(node.type.name));
   }
 }
 
@@ -251,7 +252,7 @@ function toPieces(node: Node, parent: Node, mode: Mode): Piece[] {
       return [{ leaf: { type: 'imageReference', alt, ...reference(ref, form, mode) }, marks }];
     }
     default:
-      throw new Error(`Yazılamayan satır içi öğe: ${node.type.name}`);
+      throw new Error(strings.unwritable(node.type.name));
   }
 }
 

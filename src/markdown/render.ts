@@ -8,6 +8,7 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeSlug from 'rehype-slug';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
+import { strings } from '../shared/strings.ts';
 import { parseMarkdown } from './parse.ts';
 import { safeSrcset, safeUrl } from './safe-url.ts';
 
@@ -32,8 +33,8 @@ const toHtml = unified()
   .use(remarkRehype, {
     allowDangerousHtml: true,
     clobberPrefix: '',
-    footnoteLabel: 'Dipnotlar',
-    footnoteBackLabel: 'Metne dön',
+    footnoteLabel: strings.footnotes,
+    footnoteBackLabel: strings.backToText,
   })
   .use(rehypeRaw)
   .use(rehypeSanitize, schema)

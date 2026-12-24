@@ -1,6 +1,6 @@
 import { base64ToBytes, bytesToBase64 } from '../shared/bytes.ts';
 import type { FingerprintResponse, ReadResponse, Request, WriteResponse } from '../shared/messages.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 
 /** Bu sekmede açık olan dosyayı service worker üzerinden okur. */
 export async function readOpened(): Promise<Uint8Array> {

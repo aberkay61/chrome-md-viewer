@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 /** Betiği tarayıcının başlattığı gibi başlatır ve tek bir ileti gönderir. */
 function send(message: unknown): Promise<Record<string, unknown>> {
-  const child = spawn('cmd.exe', ['/d', '/c', path.resolve('yardimci/yaz.cmd'), 'chrome-extension://x/']);
+  const child = spawn('cmd.exe', ['/d', '/c', path.resolve('helper/write.cmd'), 'chrome-extension://x/']);
   const body = Buffer.from(typeof message === 'string' ? message : JSON.stringify(message));
   const head = Buffer.alloc(4);
   head.writeUInt32LE(body.length);

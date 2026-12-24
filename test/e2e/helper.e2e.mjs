@@ -16,23 +16,23 @@ export function prepare(name) {
   const temp = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), `mdvkur-${name}-`)));
   // Kimlik klasör yolundan hesaplandığı için yolda Türkçe harf ve boşluk da var.
   const extension = path.join(temp, 'Eklenti şğıİ');
-  const host = `com.mdgoruntuleyici.deneme_${name}`;
+  const host = `com.aberkay61.markdown_viewer_test_${name}`;
   fs.cpSync(path.join(ROOT, 'dist-test'), extension, { recursive: true });
   const script = path.join(extension, 'background.js');
   const code = read(script);
-  assert.equal(code.split('com.mdgoruntuleyici.deneme').length, 2);
-  fs.writeFileSync(script, code.replace('com.mdgoruntuleyici.deneme', host));
+  assert.equal(code.split('com.aberkay61.markdown_viewer_test').length, 2);
+  fs.writeFileSync(script, code.replace('com.aberkay61.markdown_viewer_test', host));
 
   const target = path.join(temp, 'Yardımcı & klasörü');
   const key = `HKCU\\Software\\${VENDOR[name]}\\NativeMessagingHosts\\${host}`;
   const run = (...extra) =>
     execFileSync('powershell.exe', [
-      ...['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(ROOT, 'yardimci/kur.ps1')],
-      ...['-Eklenti', extension, '-Hedef', target, '-Ad', host, '-Tarayici', VENDOR[name], ...extra],
+      ...['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(ROOT, 'helper/install.ps1')],
+      ...['-Extension', extension, '-Target', target, '-HostName', host, '-Browsers', VENDOR[name], ...extra],
     ]);
   installer = {
     install: () => run(),
-    remove: () => run('-Kaldir'),
+    remove: () => run('-Remove'),
     traces() {
       const registered = (() => {
         try {
@@ -104,7 +104,7 @@ export const tests = {
     const page = await open(file);
     await changeAndSave(page);
     await page.waitForSelector('dialog[open]', { timeout: 15_000 });
-    assert.match(await text(page, 'dialog'), /bir kez seçmen gerekiyor.*kur\.cmd/);
+    assert.match(await text(page, 'dialog'), /bir kez seçmen gerekiyor.*helper\\install\.cmd/);
     assert.equal(read(file), before);
   },
 };

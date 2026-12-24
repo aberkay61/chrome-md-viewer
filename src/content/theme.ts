@@ -1,5 +1,5 @@
 import { el, icon } from './dom.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 
 type Theme = 'light' | 'dark';
 

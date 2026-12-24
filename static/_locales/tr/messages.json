@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Markdown Görüntüleyici"
+  },
+  "description": {
+    "message": "Bilgisayarındaki .md dosyalarını gösterir, düzenler ve kaydeder; üzerine çizim yaptırır."
+  }
+}

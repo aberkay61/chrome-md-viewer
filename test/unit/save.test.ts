@@ -168,7 +168,7 @@ describe('üstüne kaydet', () => {
     world.answers = [true];
     expect(await saver.save(doc('bir\n'))).toMatchObject({ status: 'saved', opened: true });
     expect(await saver.save(doc('iki\n'))).toMatchObject({ status: 'saved', opened: true });
-    expect(world.asked).toEqual([expect.stringMatching(/^Bu dosyayı kaydedebilmem için bir kez seçmen gerekiyor\. .*kur\.cmd/)]);
+    expect(world.asked).toEqual([expect.stringMatching(/^Bu dosyayı kaydedebilmem için bir kez seçmen gerekiyor\. .*install\.cmd/)]);
     expect(world.pickCount).toBe(1);
     expect(text(world.disk.get(OPEN))).toBe('iki\n');
   });

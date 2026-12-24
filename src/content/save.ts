@@ -2,7 +2,7 @@ import { encodeFile, sameBytes } from '../shared/bytes.ts';
 import type { WriteResponse } from '../shared/messages.ts';
 import type { OpenedFile } from './app.ts';
 import type { ask } from './dialog.ts';
-import { strings } from './strings.ts';
+import { strings } from '../shared/strings.ts';
 
 /** Kullanıcının dosya penceresinde seçtiği dosya. */
 export interface PickedFile {

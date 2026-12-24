@@ -1,8 +1,7 @@
 <!doctype html>
-<html lang="tr">
+<html>
   <head>
     <meta charset="utf-8" />
-    <title>Markdown Görüntüleyici</title>
     <style>
       :root { color-scheme: light dark; }
       body {
@@ -22,10 +21,10 @@
     </style>
   </head>
   <body>
-    <p id="ready" hidden>Hazır. Bir .md dosyası aç.</p>
+    <p id="ready" hidden></p>
     <div id="blocked" hidden>
-      <p>Yerel dosyaları açabilmem için “Dosya URL'lerine erişime izin ver” seçeneğini aç.</p>
-      <button id="settings" type="button">Ayarları aç</button>
+      <p id="no-access"></p>
+      <button id="settings" type="button"></button>
     </div>
     <script src="popup.js"></script>
   </body>

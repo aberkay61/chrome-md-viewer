@@ -13,7 +13,7 @@ const EXECUTABLES = {
 };
 
 /** Eklenti yüklü, geçici profilli ve geçici İndirilenler klasörlü tarayıcı. Kullanıcının profiline dokunmaz. */
-export async function launch(name, { headless = true, extension = path.join(ROOT, 'dist-test'), args = [] } = {}) {
+export async function launch(name, { headless = true, extension = path.join(ROOT, 'dist-test'), lang = 'tr', args = [] } = {}) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), `mdv-${name}-`));
   const [downloadsDir, outsideDir, profile] = ['indirilenler', 'belgeler', 'profil'].map((d) => path.join(temp, d));
   for (const dir of [downloadsDir, outsideDir, path.join(profile, 'Default')]) fs.mkdirSync(dir, { recursive: true });
@@ -27,7 +27,7 @@ export async function launch(name, { headless = true, extension = path.join(ROOT
     userDataDir: profile,
     enableExtensions: [extension],
     defaultViewport: { width: 1280, height: 860 },
-    args: ['--no-default-browser-check', '--lang=tr', ...args],
+    args: ['--no-default-browser-check', `--lang=${lang}`, ...args],
   });
 
   return {

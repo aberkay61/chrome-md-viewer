@@ -1,3 +1,5 @@
+import { strings } from '../shared/strings.ts';
+
 /** Metindeki bir yer: boşluklar sayılmadan harf sırası, önündeki ve arkasındaki birkaç harf. */
 export type Place = [index: number, before: string, after: string];
 
@@ -35,7 +37,7 @@ export interface Ink {
 
 export type Note = Highlight | Ink;
 
-const HEADER = '<!-- mdv-notes: çizimler ve vurgular. Bu bölümü silersen yalnızca onlar gider.';
+const HEADER = `<!-- mdv-notes: ${strings.notesHeader}`;
 const BLOCK = /(?:\r?\n)?<!-- mdv-notes[^\n]*\n([^]*?)\r?\n-->[ \t]*(?:\r?\n|$)/g;
 
 /** Dosyayı belgeye ve sonundaki çizimlere ayırır. Tanınmayan veri belgenin parçası olarak kalır. */

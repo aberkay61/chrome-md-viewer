@@ -1,4 +1,5 @@
 import type { WriteResponse } from '../shared/messages.ts';
+import { strings } from '../shared/strings.ts';
 import { relativeInside } from './paths.ts';
 
 /** data: adresleri yaklaşık 2 MB ile sınırlı; altında güvenli bir pay bırakılır. */
@@ -10,9 +11,9 @@ const WRITE_TIMEOUT = 15_000;
 const LOCKED = ['FILE_ACCESS_DENIED', 'FILE_TRANSIENT_ERROR'];
 const RETRY_AFTER = [150, 400, 900];
 const REASONS: Record<string, string> = {
-  FILE_ACCESS_DENIED: 'Dosya başka bir programda açık ya da salt okunur olabilir.',
-  FILE_TRANSIENT_ERROR: 'Dosya başka bir programda açık olabilir.',
-  FILE_NO_SPACE: 'Diskte yer kalmamış.',
+  FILE_ACCESS_DENIED: strings.lockedOrReadOnly,
+  FILE_TRANSIENT_ERROR: strings.locked,
+  FILE_NO_SPACE: strings.diskFull,
 };
 
 /**
@@ -38,12 +39,12 @@ export async function getDownloadsDir(): Promise<string | null> {
 
 /** Dosya İndirilenler'in içindeyse, soru sormadan üzerine yazar. */
 export async function writeToDownloads(path: string, base64: string): Promise<WriteResponse> {
-  if (base64.length > MAX_BASE64) return usePicker('Dosya sessizce kaydetmek için fazla büyük.');
+  if (base64.length > MAX_BASE64) return usePicker(strings.tooLarge);
   await showDownloadUi(false);
   try {
     const dir = await getDownloadsDir();
     const filename = dir && relativeInside(dir, path);
-    if (!filename) return usePicker('Dosya İndirilenler klasöründe değil.');
+    if (!filename) return usePicker(strings.notInDownloads);
     return await overwrite(filename, path, base64);
   } finally {
     await showDownloadUi(true);
@@ -74,9 +75,9 @@ async function overwrite(filename: string, path: string, base64: string): Promis
 async function outcome(id: number, path: string): Promise<{ response: WriteResponse; code: string }> {
   try {
     const item = await finished(id, WRITE_TIMEOUT);
-    const code: string = item?.error ?? 'zaman aşımı';
-    if (item?.state !== 'complete') return { response: failed(`${REASONS[code] ?? 'Dosya yazılamadı.'} (${code})`), code };
-    if (item.filename.toLowerCase() !== path.toLowerCase()) return { response: failed(`Dosya başka bir yere yazıldı: ${item.filename}`), code: '' };
+    const code: string = item?.error ?? strings.timedOut;
+    if (item?.state !== 'complete') return { response: failed(REASONS[code] ? `${REASONS[code]} (${code})` : strings.writeFailed(code)), code };
+    if (item.filename.toLowerCase() !== path.toLowerCase()) return { response: failed(strings.writtenElsewhere(item.filename)), code: '' };
     return { response: { ok: true }, code: '' };
   } finally {
     await chrome.downloads.erase({ id });
@@ -112,7 +113,7 @@ async function showDownloadUi(enabled: boolean): Promise<void> {
   try {
     await chrome.downloads.setUiOptions({ enabled });
   } catch (error) {
-    console.debug('İndirme arayüzü değiştirilemedi', error);
+    console.debug('Could not change the download UI', error);
   }
 }
 

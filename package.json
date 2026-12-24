@@ -1,16 +1,16 @@
 {
-  "name": "markdown-goruntuleyici",
+  "name": "markdown-viewer",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs && node build.mjs dist-test com.mdgoruntuleyici.deneme",
+    "build": "node build.mjs && node build.mjs dist-test com.aberkay61.markdown_viewer_test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "node test/e2e/run.mjs",
-    "paket": "node build.mjs && node paketle.mjs",
-    "tanitim": "node build.mjs && node test/e2e/tanitim.mjs"
+    "package": "node build.mjs && node package.mjs",
+    "demo": "node build.mjs && node test/e2e/demo.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
