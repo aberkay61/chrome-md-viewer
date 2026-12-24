@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Markdown Görüntüleyici</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        width: 280px; margin: 0; padding: 18px 20px; box-sizing: border-box;
+        border-left: 3px solid light-dark(#0f858c, #4cc0c4);
+        background: light-dark(#fff, #1e2838); color: light-dark(#1c2533, #dde4ef);
+        font: 14.5px/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+      }
+      p { margin: 0; }
+      button {
+        margin-top: 14px; padding: 8px 14px; border: 0; border-radius: 6px;
+        background: light-dark(#1d4e9e, #93b9f8); color: light-dark(#fff, #14203a);
+        font: inherit; font-weight: 600; cursor: pointer;
+      }
+      button:focus-visible { outline: 2px solid light-dark(#0f858c, #4cc0c4); outline-offset: 2px; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <p id="ready" hidden>Hazır. Bir .md dosyası aç.</p>
+    <div id="blocked" hidden>
+      <p>Yerel dosyaları açabilmem için “Dosya URL'lerine erişime izin ver” seçeneğini aç.</p>
+      <button id="settings" type="button">Ayarları aç</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

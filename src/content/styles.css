@@ -1,0 +1,716 @@
+@font-face {
+  font-family: 'MDV Sans';
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/mona-sans-latin-ext-wdth-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: 'MDV Sans';
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/mona-sans-latin-wdth-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'MDV Sans';
+  font-style: italic;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/mona-sans-latin-ext-wdth-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: 'MDV Sans';
+  font-style: italic;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/mona-sans-latin-wdth-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'MDV Mono';
+  font-weight: 100 800;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'MDV Mono';
+  font-weight: 100 800;
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2191, U+2193, U+2212;
+}
+
+/* Tarayıcının düz metni, ekran hazır olana kadar gizli. Ekran 2 saniyede gelmezse geri görünür. */
+body > pre:only-child {
+  animation: mdv-reveal 0s 2s both;
+}
+.mdv-plain body > pre {
+  animation: none;
+}
+@keyframes mdv-reveal {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+/*
+ * Arayüz renksizdir; renk bağlantıda, kodda ve kullanıcının çizimlerinde durur.
+ */
+html[data-theme] {
+  --page: #ffffff;
+  --panel: #f6f6f6;
+  --raised: #ffffff;
+  --ink: #242424;
+  --ink-strong: #111111;
+  --ink-soft: #626262;
+  --line: #e0e0e0;
+  --hover: #e9e9e9;
+  --tint: #f4f4f4;
+  --link: #0b5cad;
+  --code-keyword: #0b5cad;
+  --code-string: #a1401a;
+  --code-number: #1e7145;
+  --code-title: #7a4b00;
+  --code-comment: #667066;
+  --alert: #b3261e;
+  --shadow: 0 8px 28px rgb(0 0 0 / 0.16);
+  --mark-yellow: #ffe45c; --mark-green: #b9efa6; --mark-blue: #aedcff; --mark-pink: #ffc4e1; --mark-orange: #ffcf9e;
+  --mark-red: #ffb9b3; --mark-ink: #d9d9d9; --mark-text: #111111;
+  --pen-ink: #1a1a1a; --pen-red: #d92d20; --pen-orange: #e06c00; --pen-yellow: #c79a00; --pen-green: #16883a; --pen-blue: #1667d9; --pen-pink: #d23a86;
+  color-scheme: light;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 15px/1.62 'MDV Sans', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  scroll-padding-top: calc(var(--bar, 46px) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme='dark'] {
+  --page: #1c1c1c;
+  --panel: #171717;
+  --raised: #282828;
+  --ink: #d4d4d4;
+  --ink-strong: #f3f3f3;
+  --ink-soft: #9d9d9d;
+  --line: #343434;
+  --hover: #303030;
+  --tint: #262626;
+  --link: #7ab8ff;
+  --code-keyword: #74b3f0;
+  --code-string: #e0a27e;
+  --code-number: #b3d19a;
+  --code-title: #e3d18a;
+  --code-comment: #8c9a86;
+  --alert: #ff9a90;
+  --shadow: 0 10px 32px rgb(0 0 0 / 0.55);
+  --mark-yellow: #e3c23c; --mark-green: #86c97f; --mark-blue: #83bbea; --mark-pink: #e693bf; --mark-orange: #e9a55f;
+  --mark-red: #ec8b80; --mark-ink: #b8b8b8; --mark-text: #111111;
+  --pen-ink: #f3f3f3; --pen-red: #ff6a5c; --pen-orange: #ffa24f; --pen-yellow: #ffdb4d; --pen-green: #62d67d; --pen-blue: #6bb0ff; --pen-pink: #ff8ac2;
+  color-scheme: dark;
+}
+html[data-theme] body { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Üst çubuk: ad, araçlar ve düğmeler tek satırda; sığmazsa araçlar alta iner */
+.mdv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  padding: 0 12px 0 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.4;
+}
+/* Nokta için yer hep ayrılır; belirince ya da araç seçilince düğmeler imlecin altından kaymaz. */
+.mdv-title { position: relative; display: flex; flex: 0 1 auto; align-items: center; gap: 8px; min-width: 90px; max-width: clamp(110px, 100vw - 1135px, 360px); height: 45px; padding-right: 16px; box-sizing: border-box; }
+.mdv-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+.mdv-dirty { position: absolute; right: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--pen-orange); }
+.mdv-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+.mdv-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 13px/1 'MDV Sans', 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+}
+.mdv-icon.mdv-labelled { width: auto; padding: 0 10px 0 7px; color: var(--ink); }
+.mdv-icon:hover { background: var(--hover); color: var(--ink-strong); }
+.mdv-icon[aria-pressed='true'] { background: var(--ink); color: var(--page); }
+.mdv-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.mdv-bar, .mdv-toc, .mdv-sheet, .mdv-dialog) :where(a, button, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+.mdv-button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--raised);
+  color: var(--ink-strong);
+  font: 550 13px/1 'MDV Sans', 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mdv-button:hover { background: var(--hover); }
+.mdv-primary, .mdv-primary:hover { border-color: var(--ink-strong); background: var(--ink-strong); color: var(--page); }
+.mdv-primary:hover { opacity: 0.88; }
+:is(.mdv-button, .mdv-icon):disabled { opacity: 0.4; cursor: default; }
+:is(.mdv-button, .mdv-icon):not(.mdv-primary):disabled:hover { background: none; }
+
+/* Çizim ve biçimlendirme araçları */
+:is(.mdv-tools, .mdv-pens) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 45px; }
+.mdv-group { display: flex; align-items: center; gap: 2px; }
+.mdv-group:not([hidden]) ~ .mdv-group { padding-left: 8px; border-left: 1px solid var(--line); }
+.mdv-tools select {
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 500 13px/1 'MDV Sans', 'Segoe UI', system-ui, sans-serif;
+}
+.mdv-swatch {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.mdv-swatch::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--swatch); }
+.mdv-swatch[data-kind='highlight']::before { box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.45); }
+.mdv-swatch:hover { background: var(--hover); }
+:is(.mdv-swatch[aria-pressed='true'], .mdv-swatch[data-on]) { box-shadow: 0 0 0 2px var(--ink-strong); }
+/* Başka renk: ortası son seçilen renk, çevresi renk çemberi. */
+.mdv-custom::before {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--panel);
+  box-sizing: content-box;
+}
+.mdv-custom::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(#e5484d, #f5a623, #f7d94c, #46a758, #0091ff, #8e4ec6, #e5484d);
+}
+.mdv-custom { isolation: isolate; }
+.mdv-custom input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mdv-custom:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; }
+.mdv-options { gap: 10px; }
+.mdv-part { display: flex; align-items: center; gap: 2px; }
+.mdv-part:has(.mdv-swatch) { gap: 4px; }
+
+/* Kalemin o anki hali; basınca ayarları açar */
+.mdv-icon.mdv-stroke { gap: 2px; width: 56px; border: 1px solid var(--line); background: var(--raised); }
+.mdv-icon.mdv-stroke:is(:hover, [aria-expanded='true']) { background: var(--hover); }
+.mdv-stroke .mdv-sample { width: 30px; height: 20px; }
+.mdv-sample path { stroke: var(--swatch); }
+.mdv-stroke svg:last-child { width: 14px; height: 14px; }
+.mdv-pen-panel {
+  inset: auto;
+  width: 232px;
+  margin: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 500 13px/1.4 'MDV Sans', 'Segoe UI', system-ui, sans-serif;
+  box-shadow: var(--shadow);
+}
+.mdv-pen-panel:popover-open { display: grid; gap: 14px; }
+.mdv-slider { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; }
+.mdv-slider output { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.mdv-slider input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--ink-strong); cursor: pointer; }
+.mdv-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.mdv-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--ink-strong); cursor: inherit; }
+[data-color='ink'] { --swatch: var(--pen-ink); }
+[data-kind='highlight'][data-color='ink'] { --swatch: var(--mark-ink); }
+[data-color='red'] { --swatch: var(--pen-red); }
+[data-kind='highlight'][data-color='red'] { --swatch: var(--mark-red); }
+[data-color='orange'] { --swatch: var(--pen-orange); }
+[data-kind='highlight'][data-color='orange'] { --swatch: var(--mark-orange); }
+[data-color='yellow'] { --swatch: var(--pen-yellow); }
+[data-kind='highlight'][data-color='yellow'] { --swatch: var(--mark-yellow); }
+[data-color='green'] { --swatch: var(--pen-green); }
+[data-kind='highlight'][data-color='green'] { --swatch: var(--mark-green); }
+[data-color='blue'] { --swatch: var(--pen-blue); }
+[data-kind='highlight'][data-color='blue'] { --swatch: var(--mark-blue); }
+[data-color='pink'] { --swatch: var(--pen-pink); }
+[data-kind='highlight'][data-color='pink'] { --swatch: var(--mark-pink); }
+
+.mdv-menu-anchor { position: relative; }
+.mdv-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  min-width: 170px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+.mdv-menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font: 500 13px/1.2 'MDV Sans', 'Segoe UI', system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.mdv-menu button:hover { background: var(--hover); }
+
+.mdv-dialog {
+  width: min(400px, calc(100vw - 48px));
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+  box-shadow: var(--shadow);
+}
+.mdv-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.mdv-dialog p { margin: 0; }
+.mdv-dialog label { display: grid; gap: 8px; font-weight: 600; }
+.mdv-dialog input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 5px;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 14.5px/1 'MDV Sans', 'Segoe UI', system-ui, sans-serif;
+}
+.mdv-dialog form > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+.mdv-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100vw - 48px);
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  background: var(--ink-strong);
+  color: var(--page);
+  font-size: 14px;
+  line-height: 1.45;
+  transform: translateX(-50%);
+}
+
+.mdv-alert {
+  display: flex;
+  flex: 1 0 calc(100% - 8px);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -12px 0 -8px;
+  padding: 8px 12px 8px 16px;
+  box-sizing: content-box;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
+}
+.mdv-alert p { flex: 1 1 320px; margin: 0; color: var(--alert); font-weight: 600; }
+.mdv-strip p { color: var(--ink); font-weight: 500; }
+
+/* Yerleşim: solda içeriği kadar geniş içindekiler, kalan her yer belge */
+.mdv-layout { display: flex; align-items: flex-start; }
+.mdv-toc {
+  position: sticky;
+  top: var(--bar, 46px);
+  flex: none;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 200px;
+  height: calc(100vh - var(--bar, 46px));
+  padding: 12px 6px 24px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.mdv-toc.mdv-closed { display: none; }
+.mdv-toc ul { margin: 0; padding: 0; list-style: none; }
+.mdv-toc a {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.mdv-toc [data-depth='1'] a { padding-left: 18px; }
+.mdv-toc [data-depth='2'] a { padding-left: 28px; }
+.mdv-toc [data-depth='3'] a { padding-left: 38px; }
+.mdv-toc a:hover { background: var(--hover); color: var(--ink-strong); }
+.mdv-toc a[aria-current] { background: var(--hover); color: var(--ink-strong); font-weight: 600; }
+/* Başlığı olmayan belgede düğme de gereksiz. */
+.mdv-bar:has(~ .mdv-layout > .mdv-toc[hidden]) .mdv-contents { display: none; }
+.mdv-bar:has(~ .mdv-layout > .mdv-toc[hidden]) .mdv-title { padding-left: 8px; }
+
+.mdv-sheet {
+  position: relative;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: calc(100vh - var(--bar, 46px));
+  /* Son başlık da ekranın üstüne çıkabilsin. */
+  padding: 28px clamp(20px, 3vw, 56px) 40vh;
+}
+
+/* Kullanıcının çizimleri */
+.mdv-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mdv-ink path { fill: none; stroke: var(--swatch); stroke-linecap: round; stroke-linejoin: round; }
+.mdv-ink path[data-fill] { fill: var(--swatch); }
+.mdv-sheet[data-tool='ink'] .mdv-ink { pointer-events: all; cursor: crosshair; touch-action: none; }
+.mdv-sheet[data-tool='eraser'] .mdv-ink {
+  pointer-events: all;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='7' fill='white' fill-opacity='.6' stroke='black'/%3E%3C/svg%3E") 9 9, crosshair;
+  touch-action: none;
+}
+.mdv-sheet[data-tool='highlight'] .mdv-doc, .mdv-sheet[data-tool='highlight'] .mdv-doc a { cursor: text; }
+/* Bağlantının ve resmin üzerinden geçince sürüklenmesin, düz metin gibi seçilsin. */
+.mdv-sheet[data-tool='highlight'] .mdv-doc :is(a, img) { pointer-events: none; }
+::highlight(mdv-ink) { background-color: var(--mark-ink); color: var(--mark-text); }
+::highlight(mdv-red) { background-color: var(--mark-red); color: var(--mark-text); }
+::highlight(mdv-orange) { background-color: var(--mark-orange); color: var(--mark-text); }
+::highlight(mdv-yellow) { background-color: var(--mark-yellow); color: var(--mark-text); }
+::highlight(mdv-green) { background-color: var(--mark-green); color: var(--mark-text); }
+::highlight(mdv-blue) { background-color: var(--mark-blue); color: var(--mark-text); }
+::highlight(mdv-pink) { background-color: var(--mark-pink); color: var(--mark-text); }
+
+/* Belge */
+.mdv-doc {
+  overflow-wrap: break-word;
+}
+.mdv-doc > :first-child { margin-top: 0; }
+.mdv-doc > :last-child { margin-bottom: 0; }
+.mdv-doc :is(p, ul, ol, dl, blockquote, details) { margin: 0 0 1.1em; }
+.mdv-doc :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.6em 0 0.55em;
+  color: var(--ink-strong);
+  font-weight: 660;
+  line-height: 1.28;
+  letter-spacing: -0.008em;
+}
+.mdv-doc h1 { margin-top: 1em; font-size: 1.7em; letter-spacing: -0.014em; }
+.mdv-doc h2 { font-size: 1.32em; }
+.mdv-doc h3 { font-size: 1.12em; }
+.mdv-doc h4 { font-size: 1em; }
+.mdv-doc :is(h5, h6) { font-size: 0.95em; color: var(--ink-soft); }
+.mdv-doc :is(h1, h2, h3, h4) + :is(h2, h3, h4) { margin-top: 0.9em; }
+.mdv-doc a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.mdv-doc a:hover { text-decoration-thickness: 2px; }
+.mdv-doc a:not([href]) { color: inherit; }
+.mdv-doc :is(strong, b) { color: var(--ink-strong); font-weight: 660; }
+.mdv-doc :is(ul, ol) { padding-left: 1.6em; }
+.mdv-doc :is(li > ul, li > ol) { margin: 0.3em 0 0; }
+.mdv-doc li { margin: 0.3em 0; }
+.mdv-doc li::marker { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.mdv-doc li > p { margin-bottom: 0.6em; }
+.mdv-doc .task-list-item { list-style: none; }
+.mdv-doc input[type='checkbox'] {
+  appearance: none;
+  box-sizing: border-box;
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0 0.5em 0 -1.45em;
+  font: inherit;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 4px;
+  vertical-align: -0.13em;
+}
+.mdv-doc input[type='checkbox']:enabled { cursor: pointer; }
+.mdv-doc input[type='checkbox']:enabled:hover { border-color: var(--link); }
+.mdv-doc input[type='checkbox']:checked {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.mdv-doc input[type='checkbox']:checked::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: 0.34em;
+  height: 0.6em;
+  margin: 0.04em auto 0;
+  border: solid var(--page);
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+.mdv-doc blockquote {
+  padding: 0.1em 0 0.1em 1.2em;
+  border-left: 3px solid var(--line);
+  color: var(--ink-soft);
+}
+.mdv-doc blockquote > :last-child { margin-bottom: 0; }
+.mdv-doc hr {
+  height: 1px;
+  margin: 2.4em 0;
+  border: 0;
+  background: var(--line);
+}
+.mdv-doc img { max-width: 100%; height: auto; vertical-align: middle; }
+.mdv-doc del { color: var(--ink-soft); }
+.mdv-doc sup { font-size: 0.72em; line-height: 0; }
+
+.mdv-doc :is(code, pre, samp, kbd) {
+  font-family: 'MDV Mono', 'Cascadia Code', Consolas, monospace;
+  font-variant-ligatures: none;
+}
+.mdv-doc :not(pre) > code {
+  padding: 0.14em 0.36em;
+  border-radius: 4px;
+  background: var(--tint);
+  font-size: 0.86em;
+}
+.mdv-doc kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: var(--tint);
+  font-size: 0.8em;
+}
+.mdv-doc pre {
+  margin: 0;
+  padding: 13px 16px;
+  overflow-x: auto;
+  background: var(--tint);
+  border-radius: 6px;
+  font-size: 0.87em;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.mdv-code { position: relative; margin: 0 0 1.3em; }
+/* Belge soldan aktığı için formül de ortaya değil, metnin hizasına oturur */
+.mdv-math .katex { font-size: 1.12em; }
+.mdv-math-block { display: block; margin: 1.1em 0 1.3em; overflow: auto hidden; }
+.mdv-math-block .katex-display { margin: 0; padding: 0.2em 0 0.2em 1.6em; text-align: left; }
+.mdv-math-block .katex-display > .katex { text-align: left; }
+.mdv-math-failed code { text-decoration: underline wavy var(--alert) 1px; text-underline-offset: 3px; }
+.mdv-diagram { overflow: auto; padding: 4px 0; }
+.mdv-doc .mdv-diagram img { display: block; }
+html:not([data-theme='dark']) .mdv-on-dark, html[data-theme='dark'] .mdv-on-light { display: none !important; }
+.mdv-doc .mdv-code-note { margin: 6px 0 0; color: var(--alert); font-size: 0.87em; }
+.mdv-copy {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--raised);
+  color: var(--ink);
+  font: 500 12.5px/1.4 'MDV Sans', system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+}
+.mdv-code:hover .mdv-copy,
+.mdv-copy:focus-visible { opacity: 1; }
+.mdv-copy:hover { background: var(--hover); color: var(--ink-strong); }
+@media (hover: none) { .mdv-copy { opacity: 1; } }
+
+.mdv-table { margin: 0 0 1.4em; overflow-x: auto; }
+.mdv-doc table {
+  border-collapse: collapse;
+  color: inherit;
+  font-size: 0.93em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.mdv-doc :is(th, td) {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+.mdv-doc th { background: var(--tint); color: var(--ink-strong); font-weight: 620; }
+.mdv-doc th:not([align]) { text-align: left; }
+.mdv-doc details { padding: 12px 18px; border: 1px solid var(--line); border-radius: 6px; }
+.mdv-doc details > :last-child { margin-bottom: 0; }
+.mdv-doc summary { font-weight: 600; cursor: pointer; }
+.mdv-doc details[open] > summary { margin-bottom: 0.7em; }
+.mdv-doc .footnotes {
+  margin-top: 3em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+.mdv-doc .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Düzenleme */
+.ProseMirror {
+  position: relative;
+  min-height: 1.65em;
+  outline: none;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  font-variant-ligatures: none;
+}
+.ProseMirror pre { white-space: pre-wrap; }
+.ProseMirror table { margin: 0 0 1.4em; }
+.ProseMirror :is(th, td) { position: relative; min-width: 48px; }
+.ProseMirror .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--link);
+  opacity: 0.2;
+  pointer-events: none;
+}
+.ProseMirror .mdv-tight > li > p,
+.ProseMirror .mdv-tight > li > div > p { margin: 0; }
+.ProseMirror li > :last-child,
+.ProseMirror li > div > :last-child { margin-bottom: 0; }
+.ProseMirror .task-list-item { position: relative; }
+.ProseMirror .task-list-item > input { position: absolute; top: calc((1lh - 0.95em) / 2); left: 0; cursor: pointer; }
+.ProseMirror > pre { margin-bottom: 1.3em; }
+.mdv-raw { margin: 0 0 1.3em; }
+.mdv-raw-label {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px 6px 0 0;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  user-select: none;
+}
+.mdv-raw pre { border: 1px solid var(--line); border-radius: 0 6px 6px 6px; }
+.mdv-chip {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--line);
+  font: 0.78em 'MDV Mono', Consolas, monospace;
+  white-space: nowrap;
+}
+.ProseMirror .ProseMirror-selectednode { outline: 2px solid var(--link); outline-offset: 1px; }
+.ProseMirror-hideselection *::selection { background: transparent; }
+.ProseMirror-separator { display: inline !important; width: 0 !important; height: 0 !important; margin: 0 !important; }
+.ProseMirror-gapcursor { display: none; position: absolute; pointer-events: none; }
+.ProseMirror-gapcursor::after { content: ''; position: absolute; top: -2px; display: block; width: 24px; border-top: 2px solid var(--ink); }
+.ProseMirror-focused .ProseMirror-gapcursor { display: block; }
+
+.hljs-comment, .hljs-quote { color: var(--code-comment); }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type, .hljs-meta { color: var(--code-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-selector-attr { color: var(--code-string); }
+.hljs-number, .hljs-symbol, .hljs-attr, .hljs-variable, .hljs-template-variable { color: var(--code-number); }
+.hljs-title, .hljs-section, .hljs-name, .hljs-built_in, .hljs-selector-class { color: var(--code-title); }
+.hljs-deletion { color: var(--alert); }
+.hljs-subst { color: var(--ink); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong, .hljs-section { font-weight: 700; }
+
+.mdv-notice {
+  margin: 0 0 16px;
+  padding: 12px 20px;
+  border-left: 3px solid #a3262f;
+  background: #fbeaea;
+  color: #5c1219;
+  font: 15px/1.5 'Segoe UI', system-ui, sans-serif;
+}
+
+@media (max-width: 1250px) {
+  .mdv-title { max-width: 360px; }
+  .mdv-tools-row { order: 1; flex: 1 0 100%; }
+  :is(.mdv-tools, .mdv-pens) { min-height: 0; padding: 0 0 7px 4px; }
+}
+@media (max-width: 900px) {
+  .mdv-toc, .mdv-contents { display: none; }
+  .mdv-title { padding-left: 8px; }
+}
+@media (max-width: 560px) {
+  .mdv-sheet { padding-top: 20px; }
+  .mdv-group:not([hidden]) ~ .mdv-group { padding-left: 0; border-left: 0; }
+}
+@media print {
+  html[data-theme] {
+    --page: #fff; --panel: #fff; --raised: #fff; --ink: #000; --ink-strong: #000; --ink-soft: #444; --line: #bbb; --tint: #f5f5f5;
+    --link: #0b5cad; --code-keyword: #0b5cad; --code-string: #a1401a; --code-number: #1e7145; --code-title: #7a4b00; --code-comment: #555;
+    --mark-yellow: #ffe45c; --mark-green: #b9efa6; --mark-blue: #aedcff; --mark-pink: #ffc4e1; --mark-orange: #ffcf9e; --mark-text: #000;
+    --pen-ink: #1a1a1a; --pen-red: #d92d20; --pen-orange: #e06c00; --pen-yellow: #c79a00; --pen-green: #16883a; --pen-blue: #1667d9; --pen-pink: #d23a86;
+    color-scheme: light;
+    font-size: 11pt;
+    print-color-adjust: exact;
+  }
+  .mdv-bar, .mdv-toc, .mdv-copy { display: none; }
+  .mdv-ink { overflow: visible; }
+  html[data-theme='dark'] .mdv-on-light { display: block !important; }
+  html[data-theme='dark'] .mdv-on-dark { display: none !important; }
+  .mdv-layout { display: block; }
+  .mdv-sheet { padding: 0; min-height: 0; }
+  .mdv-doc pre { white-space: pre-wrap; }
+  .mdv-doc :is(h1, h2, h3, h4) { break-after: avoid; }
+  .mdv-doc :is(pre, blockquote, tr, img) { break-inside: avoid; }
+}
